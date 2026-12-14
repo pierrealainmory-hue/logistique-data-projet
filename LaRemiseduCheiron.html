@@ -283,7 +283,7 @@ Toute modification ou distribution doit conserver cette mention.
                 <!-- Tab Retrait Clients -->
                 <div id="coord-tab-retrait">
                     <div class="mb-4">
-                        <input type="text" id="coord-search-client" placeholder="🔍 Rechercher un client..." class="w-full max-w-md border border-slate-300 rounded-lg p-2.5 text-sm focus:border-amber-500 focus:outline-none shadow-sm bg-slate-50 focus:bg-white transition" onkeyup="app.renderCoordView()">
+                        <input type="search" id="coord-search-client" name="coord_search_client_nofill" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" placeholder="🔍 Rechercher un client..." class="w-full max-w-md border border-slate-300 rounded-lg p-2.5 text-sm focus:border-amber-500 focus:outline-none shadow-sm bg-slate-50 focus:bg-white transition" onkeyup="app.renderCoordView()" oninput="app.renderCoordView()">
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start" id="coord-clients-list"></div>
                 </div>
@@ -1208,6 +1208,8 @@ Toute modification ou distribution doit conserver cette mention.
 
                     if (this.currentUser.role === 'Coordinateur') {
                         document.getElementById('view-coordinateur').classList.add('active');
+                        const searchEl = document.getElementById('coord-search-client');
+                        if (searchEl) searchEl.value = '';
                         this.renderCoordView();
                         this.switchCoordTab('retrait');
                     } else {
@@ -2622,6 +2624,20 @@ Toute modification ou distribution doit conserver cette mention.
                         coordEmailAlert.classList.add('hidden');
                     }
                 }
+
+                // Sécurise le décodage des articles et paiements si Google Sheets renvoie une chaîne JSON
+                db.commandes.forEach(c => {
+                    if (typeof c.items === 'string') {
+                        try {
+                            c.items = JSON.parse(c.items);
+                            if (typeof c.items === 'string') c.items = JSON.parse(c.items);
+                        } catch (e) { c.items = []; }
+                    }
+                    if (!Array.isArray(c.items)) c.items = [];
+                    if (typeof c.paiement === 'string') {
+                        try { c.paiement = JSON.parse(c.paiement); } catch (e) { c.paiement = null; }
+                    }
+                });
 
                 const container = document.getElementById('coord-clients-list');
                 const searchInput = document.getElementById('coord-search-client');
