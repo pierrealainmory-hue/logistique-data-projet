@@ -10,6 +10,14 @@ Toute modification ou distribution doit conserver cette mention.
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- BALISE MAGIQUE POUR CONTOURNER LE BLOCAGE GOOGLE DRIVE -->
     <meta name="referrer" content="no-referrer">
+
+    <!-- MÉTADONNÉES OPEN GRAPH POUR APERÇU RICHE WHATSAPP / RÉSEAUX -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="La Remise du Cheiron">
+    <meta property="og:title" content="La Remise du Cheiron — Drive Fermier">
+    <meta property="og:description" content="Réservez vos produits fermiers locaux en ligne et retirez votre commande à La Remise du Cheiron.">
+    <meta property="og:url" content="https://pierrealainmory-hue.github.io/logistique-data-projet/LaRemiseduCheiron.html">
+    <meta property="og:image" content="https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/styles/contenu/public/image/parc/sans_titre.png?itok=z_7I7Msh">
     
     <title>La Remise du Cheiron</title>
     
@@ -354,6 +362,11 @@ Toute modification ou distribution doit conserver cette mention.
                             <div>
                                 <label class="block text-xs font-bold text-slate-600 mb-1.5">Texte Date Limite de Commande</label>
                                 <input type="text" id="admin-date-limite" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:border-amber-500 focus:outline-none bg-white shadow-sm" placeholder="Ex: Jeudi 25 Juin à 20h00">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1.5">Lien court de la boutique (Optionnel — pour WhatsApp)</label>
+                                <input type="url" id="admin-url-boutique" class="w-full border border-slate-300 rounded-lg p-2.5 text-sm focus:border-amber-500 focus:outline-none bg-white shadow-sm" placeholder="Ex: https://tinyurl.com/la-remise-du-cheiron">
+                                <p class="text-[11px] text-slate-500 mt-1 leading-snug">WhatsApp n'autorisant pas les liens masqués derrière un mot, vous pouvez coller ici une adresse raccourcie (ex: <em>tinyurl.com</em> ou <em>dix-autrement.fr/remise</em>). Laissez vide pour utiliser l'adresse complète par défaut.</p>
                             </div>
                             <div class="flex items-center gap-3 pt-2 bg-white p-3 rounded-lg border border-slate-200">
                                 <label class="relative inline-flex items-center cursor-pointer">
@@ -771,7 +784,7 @@ Toute modification ou distribution doit conserver cette mention.
             <!-- Logos -->
             <div class="flex items-center gap-6 shrink-0">
                 <a href="https://www.parc-prealpesdazur.fr/" target="_blank" class="hover:opacity-80 transition" title="Visiter le site du PNR">
-                    <img src="https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/styles/contenu/public/image/parc/sans_titre.png?itok=z_7I7Msh" alt="Logo PNR" class="h-12 object-contain">
+                    <img src="https://www.pierrefeu-06.fr/wp-content/uploads/2024/06/LOGO-PNR.png" alt="Logo PNR" class="h-12 object-contain">
                 </a>
                 <div class="w-px h-10 bg-slate-300 hidden sm:block"></div>
                 <a href="https://www.dix-autrement.fr/" target="_blank" class="hover:opacity-80 transition" title="Visiter le site de DIX Solutions">
@@ -805,7 +818,7 @@ Toute modification ou distribution doit conserver cette mention.
             "roti_boeuf": `<svg viewBox="0 0 24 24" fill="none" stroke="#5C2C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="3"/><path d="M8 6v12M12 6v12M16 6v12M4 10h16M4 14h16" stroke="#D95C5C"/></svg>`,
             "miel": `<svg viewBox="0 0 24 24" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v10c0 2 2 4 6 4s6-2 6-4V8"/><path d="M5 8h14v-2H5zM8 14h8" stroke="#549e39"/></svg>`,
             "baguette": `<svg viewBox="0 0 24 24" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l13-13c2-2 4 0 5 1s-1 3-3 5L6 23c-2 2-4 0-5-1s1-3 3-5z"/><path d="M8 12l2 2M12 8l2 2M15 5l2 2" stroke="#549e39"/></svg>`,
-            "farine": `<svg viewBox="0 0 24 24" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C7 20 10 12 5C14 10 17 20 20 20C15 21 9 21 4 20Z"/><path d="M10 13Q12 10 14 13 M7 17Q12 15 17 17" stroke="#549e39"/></svg>`,
+            "farine": `<svg viewBox="0 0 24 24" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C7 20 10 10 12 5C14 10 17 20 20 20C15 21 9 21 4 20Z"/><path d="M10 13Q12 10 14 13 M7 17Q12 15 17 17" stroke="#549e39"/></svg>`,
             "poulet_entier": `<svg viewBox="0 0 24 24" fill="none" stroke="#5C2C2C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15c0 3-3 5-7 5s-7-2-7-5c0-4 2-6 7-6s7 2 7 6z"/><path d="M5 15c-2 0-3-1-3-3 0-2 2-2 3-2M19 15c2 0 3-1 3-3 0-2-2-2-3-2"/><path d="M10 9C10 5 6 3 5 5C4 7 7 9 8 11M14 9C14 5 18 3 19 5C20 7 17 9 16 11" stroke="#D95C5C"/></svg>`,
             "oeuf": `<svg viewBox="0 0 24 24" fill="none" stroke="#926C4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4 0-6-3-6-8 0-6 4-10 6-10s6 4 6 10c0 5-2 8-6 8z"/><path d="M14 8c-1-1-3-1-4 0" stroke="#F5B041"/></svg>`,
             "chou": `<svg viewBox="0 0 24 24" fill="none" stroke="#405F59" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="8" fill="#549e39" fill-opacity="0.2" stroke="#405F59"/><path d="M6 16c-2 2-3 4-2 6 2 1 6 1 8 1s6 0 8-1c1-2 0-4-2-6" stroke="#405F59"/><path d="M6 8c3 4 9 4 12 0M5 13c3-4 9-4 14 0M8 18l-1 2M16 18l1 2M12 19v3" stroke="#549e39"/></svg>`,
@@ -857,6 +870,7 @@ Toute modification ou distribution doit conserver cette mention.
 
         // URL DE PRODUCTION OFFICIELLE (LA REMISE DU CHEIRON)
         const API_URL = "https://script.google.com/macros/s/AKfycbxegB2Chnlw81eH61tc00jWJHdPBf_Ntt9-zwgksiQYx5P_VjiirvSIXjKDTbSRd5Kn/exec";
+        const DEFAULT_SHOP_URL = "https://pierrealainmory-hue.github.io/logistique-data-projet/LaRemiseduCheiron.html";
 
         // Image de secours ("cassée") encodée en base64 pour éviter tout plantage externe
         const FALLBACK_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><rect width='100' height='100' fill='%23f1f5f9'/><text x='50%' y='50%' font-family='sans-serif' font-size='10' text-anchor='middle' fill='%2394a3b8' dominant-baseline='middle'>Image Introuvable</text></svg>";
@@ -868,7 +882,7 @@ Toute modification ou distribution doit conserver cette mention.
             produits: [],
             commandes: [],
             paniers: [],
-            settings: { dateRetrait: "Non défini", dateLimite: "Non défini", driveOuvert: false }
+            settings: { dateRetrait: "Non défini", dateLimite: "Non défini", driveOuvert: false, urlBoutique: "" }
         };
 
         const app = {
@@ -1055,6 +1069,7 @@ Toute modification ou distribution doit conserver cette mention.
                         if (data.settings) {
                             if (data.settings.dateRetrait !== undefined) db.settings.dateRetrait = data.settings.dateRetrait;
                             if (data.settings.dateLimite !== undefined) db.settings.dateLimite = data.settings.dateLimite;
+                            if (data.settings.urlBoutique !== undefined) db.settings.urlBoutique = data.settings.urlBoutique;
                             if (data.settings.hasOwnProperty('driveOuvert')) {
                                 db.settings.driveOuvert = (data.settings.driveOuvert === true || String(data.settings.driveOuvert).toLowerCase() === "true");
                             }
@@ -1155,6 +1170,8 @@ Toute modification ou distribution doit conserver cette mention.
                 if (adminRetrait) adminRetrait.value = db.settings.dateRetrait !== "Non défini" ? db.settings.dateRetrait : "";
                 const adminLimite = document.getElementById('admin-date-limite');
                 if (adminLimite) adminLimite.value = db.settings.dateLimite !== "Non défini" ? db.settings.dateLimite : "";
+                const adminUrlBoutique = document.getElementById('admin-url-boutique');
+                if (adminUrlBoutique) adminUrlBoutique.value = db.settings.urlBoutique || "";
                 const adminOuvert = document.getElementById('admin-drive-open');
                 if (adminOuvert) adminOuvert.checked = (db.settings.driveOuvert === true || String(db.settings.driveOuvert).toLowerCase() === "true");
 
@@ -1364,10 +1381,19 @@ Toute modification ou distribution doit conserver cette mention.
             saveAdminSettings: function() {
                 db.settings.dateRetrait = document.getElementById('admin-date-retrait').value;
                 db.settings.dateLimite = document.getElementById('admin-date-limite').value;
+                const urlInput = document.getElementById('admin-url-boutique');
+                db.settings.urlBoutique = urlInput ? urlInput.value.trim() : "";
                 db.settings.driveOuvert = document.getElementById('admin-drive-open').checked;
                 this.updateGlobalUI();
                 this.apiSync('updateSettings', db.settings);
                 this.showToast("Paramètres du Drive mis à jour !");
+            },
+
+            getShopUrl: function() {
+                const raw = (db.settings.urlBoutique && String(db.settings.urlBoutique).trim() !== "")
+                    ? String(db.settings.urlBoutique).trim()
+                    : DEFAULT_SHOP_URL;
+                return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
             },
 
             askConfirm: function(title, message, onConfirm) {
@@ -2861,7 +2887,7 @@ Toute modification ou distribution doit conserver cette mention.
                 document.getElementById('coord-matrice-list').innerHTML = matriceHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Aucune vente encaissée pour le moment.</td></tr>';
             },
 
-            // ================= GÉNÉRATEUR WHATSAPP (AVEC ÉMOJIS INTACTS & CONTOURNEMENT DU BUG WA.ME) =================
+            // ================= GÉNÉRATEUR WHATSAPP (AVEC ÉMOJIS INTACTS & LIEN COURT OPTIONNEL) =================
             openWhatsappModal: function() {
                 const paniersActifs = (db.paniers || []).filter(p => this.isOnline(p.enLigne));
 
@@ -2894,6 +2920,7 @@ Toute modification ou distribution doit conserver cette mention.
                 const eGift     = useEmojis ? (String.fromCodePoint(0x1F381) + ' ') : '';
                 const eAlert    = useEmojis ? (String.fromCodePoint(0x2757) + ' ') : '';
                 const eCart     = useEmojis ? (String.fromCodePoint(0x1F6D2) + ' ') : '';
+                const ePoint    = useEmojis ? (String.fromCodePoint(0x1F449) + ' ') : '';
                 const eTractor  = useEmojis ? (' ' + String.fromCodePoint(0x1F69C)) : '';
 
                 let text = `Bonjour à tous !${eHerb}\nLe Drive de *La Remise du Cheiron* est ouvert !\n\n`;
@@ -2953,8 +2980,9 @@ Toute modification ou distribution doit conserver cette mention.
                     text += `\n`;
                 }
 
-                text += `${eCart}*Pour commander sur La Remise du Cheiron :*\n`;
-                text += `https://pierrealainmory-hue.github.io/logistique-data-projet/LaRemiseduCheiron.html\n\n`;
+                const shopUrl = this.getShopUrl();
+                text += `${eCart}*Commander sur La Remise du Cheiron :*\n`;
+                text += `${ePoint}${shopUrl}\n\n`;
                 text += `Merci pour votre soutien à nos producteurs locaux et à très vite !${eTractor}\n_L'équipe de La Remise du Cheiron_`;
 
                 document.getElementById('wa-text').value = text;
@@ -2976,10 +3004,8 @@ Toute modification ou distribution doit conserver cette mention.
                 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 
                 if (isMobile) {
-                    // Sur smartphone : ouverture directe de l'application native WhatsApp sans redirection wa.me
                     window.location.href = `whatsapp://send?text=${encodedText}`;
                 } else {
-                    // Sur ordinateur : ouverture directe de WhatsApp Web en contournant le serveur wa.me qui corrompt les émojis
                     window.open(`https://web.whatsapp.com/send?text=${encodedText}`, '_blank', 'noopener,noreferrer');
                 }
                 this.showToast("Ouverture de WhatsApp (message également copié) !");
