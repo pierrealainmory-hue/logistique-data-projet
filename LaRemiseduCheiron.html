@@ -700,7 +700,7 @@ Toute modification ou distribution doit conserver cette mention.
         </div>
     </div>
 
-    <!-- Modale Générateur WhatsApp (SÉCURITÉ ANTI-LOSANGES & MULTI-PANIERS) -->
+    <!-- Modale Générateur WhatsApp (AVEC ÉMOJIS DIRECTS SANS REDIRECTION WA.ME) -->
     <div id="modal-whatsapp" class="fixed inset-0 bg-slate-900/60 modal-overlay hidden flex items-center justify-center p-4 z-[9999]">
         <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
             <div class="bg-green-600 text-white px-6 py-4 flex justify-between items-center shrink-0">
@@ -709,7 +709,13 @@ Toute modification ou distribution doit conserver cette mention.
             </div>
             
             <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col gap-3 shrink-0">
-                <p class="text-xs text-slate-600"><strong>Options de génération :</strong> Sélectionnez les paniers à mettre en avant dans votre message ci-dessous.</p>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <p class="text-xs text-slate-600"><strong>Options de génération :</strong> Cochez les paniers à mettre en avant.</p>
+                    <label class="inline-flex items-center gap-1.5 bg-green-50 border border-green-200 text-green-800 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer hover:bg-green-100 transition w-fit">
+                        <input type="checkbox" id="wa-use-emojis" class="accent-green-600" checked onchange="app.generateWhatsappText()">
+                        <span>Inclure les émojis</span>
+                    </label>
+                </div>
                 <div id="wa-panier-options" class="flex flex-wrap gap-2">
                     <!-- Checkboxes générées ici -->
                 </div>
@@ -765,7 +771,7 @@ Toute modification ou distribution doit conserver cette mention.
             <!-- Logos -->
             <div class="flex items-center gap-6 shrink-0">
                 <a href="https://www.parc-prealpesdazur.fr/" target="_blank" class="hover:opacity-80 transition" title="Visiter le site du PNR">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEVqifQCUq-Ekv9TcEI4DXAA_LeWT15WYhIJ6SzidGUhz9BUiww1iEzPE&s=10" alt="Logo PNR" class="h-12 object-contain">
+                    <img src="https://www.parcs-naturels-regionaux.fr/sites/federationpnr/files/styles/contenu/public/image/parc/sans_titre.png?itok=z_7I7Msh" alt="Logo PNR" class="h-12 object-contain">
                 </a>
                 <div class="w-px h-10 bg-slate-300 hidden sm:block"></div>
                 <a href="https://www.dix-autrement.fr/" target="_blank" class="hover:opacity-80 transition" title="Visiter le site de DIX Solutions">
@@ -2855,7 +2861,7 @@ Toute modification ou distribution doit conserver cette mention.
                 document.getElementById('coord-matrice-list').innerHTML = matriceHtml || '<tr><td colspan="5" class="p-4 text-center text-slate-400 italic">Aucune vente encaissée pour le moment.</td></tr>';
             },
 
-            // ================= GÉNÉRATEUR WHATSAPP (100% COMPATIBLE SANS LOSANGES) =================
+            // ================= GÉNÉRATEUR WHATSAPP (AVEC ÉMOJIS INTACTS & CONTOURNEMENT DU BUG WA.ME) =================
             openWhatsappModal: function() {
                 const paniersActifs = (db.paniers || []).filter(p => this.isOnline(p.enLigne));
 
@@ -2877,9 +2883,22 @@ Toute modification ou distribution doit conserver cette mention.
             },
 
             generateWhatsappText: function() {
-                let text = `Bonjour à tous !\nLe Drive de *La Remise du Cheiron* est ouvert !\n\n`;
-                text += `- *Retrait :* ${db.settings.dateRetrait || 'À définir'}\n`;
-                text += `- *Clôture des commandes :* ${db.settings.dateLimite || 'À définir'}\n\n`;
+                const useEmojisEl = document.getElementById('wa-use-emojis');
+                const useEmojis = !useEmojisEl || useEmojisEl.checked;
+
+                // Génération mathématique pure (ASCII) pour éviter toute altération lors d'un copier-coller du fichier HTML
+                const eHerb     = useEmojis ? (' ' + String.fromCodePoint(0x1F33F)) : '';
+                const eCal      = useEmojis ? (String.fromCodePoint(0x1F4C5) + ' ') : '- ';
+                const eHour     = useEmojis ? (String.fromCodePoint(0x23F3) + ' ') : '- ';
+                const eSparkles = useEmojis ? (String.fromCodePoint(0x2728) + ' ') : '';
+                const eGift     = useEmojis ? (String.fromCodePoint(0x1F381) + ' ') : '';
+                const eAlert    = useEmojis ? (String.fromCodePoint(0x2757) + ' ') : '';
+                const eCart     = useEmojis ? (String.fromCodePoint(0x1F6D2) + ' ') : '';
+                const eTractor  = useEmojis ? (' ' + String.fromCodePoint(0x1F69C)) : '';
+
+                let text = `Bonjour à tous !${eHerb}\nLe Drive de *La Remise du Cheiron* est ouvert !\n\n`;
+                text += `${eCal}*Retrait :* ${db.settings.dateRetrait || 'À définir'}\n`;
+                text += `${eHour}*Clôture des commandes :* ${db.settings.dateLimite || 'À définir'}\n\n`;
 
                 // Détection automatique des nouveautés (produits créés sur les 30 derniers jours)
                 const now = Date.now();
@@ -2894,7 +2913,7 @@ Toute modification ou distribution doit conserver cette mention.
                 });
 
                 if (nouveautes.length > 0) {
-                    text += `*Nouveautés du moment :*\n`;
+                    text += `${eSparkles}*Nouveautés du moment :*\n`;
                     [...new Set(nouveautes)].slice(0, 8).forEach(n => {
                         text += `- ${n}\n`;
                     });
@@ -2907,7 +2926,7 @@ Toute modification ou distribution doit conserver cette mention.
                 const paniersAffiches = (db.paniers || []).filter(p => selectedPanierIds.includes(p.id));
 
                 if (paniersAffiches.length > 0) {
-                    text += `*Nos Paniers de la semaine :*\n`;
+                    text += `${eGift}*Nos Paniers de la semaine :*\n`;
                     paniersAffiches.forEach(panier => {
                         let prix = 0;
                         let details = [];
@@ -2928,27 +2947,42 @@ Toute modification ou distribution doit conserver cette mention.
                         if (ruptures.length === 0) {
                             text += `*${panier.nom} (${prix.toFixed(2)} €)*\n  > _${details.join(', ')}_\n`;
                         } else {
-                            text += `~*${panier.nom} (${prix.toFixed(2)} €)*~\n  > _Indisponible (Rupture : ${ruptures.join(', ')})_\n`;
+                            text += `~*${panier.nom} (${prix.toFixed(2)} €)*~\n  > ${eAlert}_Indisponible (Rupture : ${ruptures.join(', ')})_\n`;
                         }
                     });
                     text += `\n`;
                 }
 
-                text += `*Pour commander sur La Remise du Cheiron :*\n`;
+                text += `${eCart}*Pour commander sur La Remise du Cheiron :*\n`;
                 text += `https://pierrealainmory-hue.github.io/logistique-data-projet/LaRemiseduCheiron.html\n\n`;
-                text += `Merci pour votre soutien à nos producteurs locaux et à très vite !\n_L'équipe de La Remise du Cheiron_`;
+                text += `Merci pour votre soutien à nos producteurs locaux et à très vite !${eTractor}\n_L'équipe de La Remise du Cheiron_`;
 
                 document.getElementById('wa-text').value = text;
             },
 
             copyWhatsapp: function() {
                 navigator.clipboard.writeText(document.getElementById('wa-text').value);
-                this.showToast("Message copié dans le presse-papiers !");
+                this.showToast("Message copié avec ses émojis !");
             },
 
             sendWhatsapp: function() {
-                const text = encodeURIComponent(document.getElementById('wa-text').value);
-                window.open(`https://wa.me/?text=${text}`, '_blank');
+                const rawText = document.getElementById('wa-text').value;
+                // Copie automatique de secours dans le presse-papiers (100% fidèle aux émojis)
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(rawText).catch(() => {});
+                }
+
+                const encodedText = encodeURIComponent(rawText);
+                const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+                if (isMobile) {
+                    // Sur smartphone : ouverture directe de l'application native WhatsApp sans redirection wa.me
+                    window.location.href = `whatsapp://send?text=${encodedText}`;
+                } else {
+                    // Sur ordinateur : ouverture directe de WhatsApp Web en contournant le serveur wa.me qui corrompt les émojis
+                    window.open(`https://web.whatsapp.com/send?text=${encodedText}`, '_blank', 'noopener,noreferrer');
+                }
+                this.showToast("Ouverture de WhatsApp (message également copié) !");
             }
         };
 
